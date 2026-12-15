@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Camp Account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<style>
+:root{color-scheme:light;--g:#1f7a45;--line:#dcdfe4;--muted:#5f6670;--text:#1d2024;--neg:#b3261e;--ok:#1f7a45}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);background:linear-gradient(180deg,#fff 0%,#f8f4fb 55%,#f0e8f6 100%) fixed;font:16px/1.4 Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:560px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:28px;font-weight:600;margin:8px 0 18px;letter-spacing:-.01em}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+label,.lbl{display:block;font-size:15px;color:var(--muted);margin-bottom:6px}
+input{width:100%;height:48px;font:inherit;font-size:17px;color:var(--text);background:#fff;border:1px solid #cfd3d9;border-radius:10px;padding:0 12px}
+input::placeholder{color:#8b929b}
+input:focus{outline:2px solid var(--g);outline-offset:0;border-color:var(--g)}
+h2{font-size:19px;margin:0 0 12px;font-weight:600}
+h2 span{font-weight:400}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:1fr 112px;gap:12px;margin-bottom:12px}
+.grid2>div,.grid3>div{min-width:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stat{margin:0;padding:14px 16px;min-width:0}
+.stat small{display:block;font-size:17px;color:var(--text)}
+.stat strong{display:block;font-size:26px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+.stat em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:2px}
+.neg{color:var(--neg)}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:17px}
+.tot strong{font-size:24px;font-weight:700}
+.chk{display:flex;align-items:center;gap:12px;font-size:18px;color:var(--text);margin:4px 0 14px;cursor:pointer}
+.chk input{width:24px;height:24px;margin:0;accent-color:var(--g);flex:none}
+button{font:inherit;cursor:pointer}
+.add{width:100%;height:52px;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:19px;font-weight:500}
+.add:active{filter:brightness(.92)}
+.msg{font-size:14px;color:var(--neg);min-height:18px;margin:8px 0 0}
+.empty{text-align:center;color:var(--muted);margin:22px 0 14px}
+.list{list-style:none;margin:0;padding:0}
+.bill{padding:12px 0;border-top:1px solid var(--line)}
+.bill:first-child{border-top:0;padding-top:0}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:17px}
+.top b{overflow-wrap:anywhere;font-weight:600}
+.top .amt{font-weight:700;white-space:nowrap}
+.meta{font-size:13.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.act{display:flex;justify-content:flex-end;align-items:center;margin-top:6px}
+.act .chk{font-size:15px;margin:0;gap:8px}
+.act .chk input{width:20px;height:20px}
+.act{gap:8px}
+.ed{border:1px solid var(--g);background:#fff;color:var(--g);border-radius:8px;height:34px;padding:0 14px;font-size:14px}
+.del{border:1px solid var(--line);background:#fff;color:var(--neg);border-radius:8px;height:34px;padding:0 12px;font-size:14px}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.dl button{height:50px;border-radius:10px;border:1.5px solid var(--g);background:#fff;color:var(--g);font-size:17px;font-weight:500}
+.dl button:active{background:#eaf5ee}
+details summary{cursor:pointer;font-size:17px;font-weight:600}
+details p,details ol{font-size:13.5px;color:var(--muted);margin:10px 0}
+details ol{padding-left:20px}
+details .grid2{margin-top:12px}
+.btn2{width:100%;height:46px;border-radius:10px;border:1.5px solid var(--g);background:#fff;color:var(--g);font-size:16px;font-weight:500}
+.seg{display:flex;border:1px solid #cfd3d9;border-radius:10px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;height:46px;border:0;background:#fff;color:var(--muted);font-size:17px}
+.seg button.on{background:var(--g);color:#fff;font-weight:600}
+.mode{display:inline-block;font-size:12px;font-weight:600;color:var(--g);background:#eaf5ee;border-radius:6px;padding:1px 7px;margin-right:6px}
+.mode.cash{color:#8a5a00;background:#fff3d6}
+.bill{display:block;padding:0;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bill.open{background:#f4f9f6}
+.brow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap;padding:10px 0}
+.bacts{display:none;gap:10px;padding:0 0 10px}
+.bill.open .bacts{display:flex}
+.bacts button{flex:1;height:38px;font-size:15px;padding:0}
+.bill .bd{color:var(--muted);font-size:12.5px;flex:none}
+.bill .bno{color:var(--muted);font-size:12.5px;flex:none}
+.bill .bnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.bill .mode{margin:0;flex:none;font-size:11px}
+.bill .amt{font-weight:700;flex:none}
+.ib{flex:none;width:30px;height:30px;padding:0;border-radius:8px;background:#fff;font-size:14px;line-height:1}
+.ib.ed{border:1px solid var(--g);color:var(--g)}
+.ib.del{border:1px solid var(--line);color:var(--neg)}
+</style>
+</head>
+<body>
+<main>
+<h1>Camp Account</h1>
+
+<section class="card">
+  <label>Master amount (₹)</label>
+  <div class="grid2" style="margin:0">
+    <div><label for="mg" style="font-size:13px">GPay</label><input id="mg" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+    <div><label for="mc" style="font-size:13px">Cash</label><input id="mc" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+  </div>
+  <div class="tot"><span>Total amount</span><strong id="spent">₹0</strong></div>
+</section>
+
+<div class="stats">
+  <div class="card stat"><small>GPay balance</small><strong id="balG">₹0</strong><em id="spG">Spent ₹0</em></div>
+  <div class="card stat"><small>Cash balance</small><strong id="balC">₹0</strong><em id="spC">Spent ₹0</em></div>
+  <div class="card stat"><small>Balance amount</small><strong id="bal">₹0</strong><em id="masterT">Total − bills</em></div>
+  <div class="card stat"><small>Total amount paid</small><strong id="paid">₹0</strong><em id="paidN">0 bills</em></div>
+</div>
+
+<section class="card">
+  <h2 id="ft">Add bill</h2>
+  <div class="grid2">
+    <div><label for="date">Date</label><input id="date" type="date"></div>
+    <div><label for="bn">Bill no</label><input id="bn" type="text" placeholder="e.g. 101" autocomplete="off"></div>
+  </div>
+  <div class="grid3">
+    <div><label for="shop">Name</label><input id="shop" type="text" placeholder="Name" autocomplete="off"></div>
+    <div><label for="amt">Amount (₹)</label><input id="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="100"></div>
+  </div>
+  <label>Paid by</label>
+  <div class="seg" id="mode"><button type="button" data-m="gpay" class="on">GPay</button><button type="button" data-m="cash">Cash</button></div>
+  <button class="add" id="add" type="button">Add bill</button>
+  <button class="btn2" id="cancel" type="button" style="display:none;margin-top:10px">Cancel edit</button>
+  <p class="msg" id="msg"></p>
+</section>
+
+<section class="card">
+  <h2>Bills <span id="count">(0)</span></h2>
+  <ul class="list" id="list"></ul>
+  <p class="empty" id="empty">No bills yet</p>
+</section>
+
+<div class="dl">
+  <button type="button" id="pdf">Download PDF</button>
+  <button type="button" id="xls">Download Excel</button>
+</div>
+
+<section class="card">
+  <h2>Backup <span>(keeps data safe)</span></h2>
+  <div class="dl" style="margin:0">
+    <button type="button" id="bk">Download backup</button>
+    <button type="button" id="rsb">Restore backup</button>
+  </div>
+  <input id="rs" type="file" accept=".json,application/json" hidden>
+</section>
+</main>
+
+<script>
+/*BUILDERS*/
+function calc(S){
+  var spent=0,sg=0,sc=0;
+  S.bills.forEach(function(b){spent+=b.amount;if(b.mode==="cash")sc+=b.amount;else sg+=b.amount});
+  var g=+S.gpay||0,c=+S.cash||0;
+  return {spent:spent,master:g+c,g:g,c:c,bal:g+c-spent,balG:g-sg,balC:c-sc,sg:sg,sc:sc,n:S.bills.length};
+}
+function fmtDate(d){var p=(d||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:(d||"")}
+function inr(n){return "₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function rs(n){return "Rs. "+Number(n).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
+
+/* ---------- PDF (hand-written, no library, works offline) ---------- */
+function pdfBytes(S){
+  var W=842,H=595,M=30,pages=[],cur=[],y=0;
+  function san(s){return String(s==null?"":s).replace(/₹/g,"Rs.").replace(/[^\x20-\x7E]/g,"?")}
+  function esc(s){return s.replace(/([\\()])/g,"\\$1")}
+  function width(s,sz){var w=0;for(var i=0;i<s.length;i++){var c=s[i];w+=(c==="."||c===","||c===" "||c===":"||c==="|"||c==="i"||c==="l")?.278:(c==="-"||c==="("||c===")")?.333:/[A-Z]/.test(c)?.68:.54}return w*sz}
+  function T(x,yy,s,sz,bold,right){var t=san(s);var xx=right?x-width(t,sz):x;cur.push("BT /"+(bold?"F2":"F1")+" "+sz+" Tf "+xx.toFixed(1)+" "+yy.toFixed(1)+" Td ("+esc(t)+") Tj ET")}
+  function clip(s,w,sz){s=san(s);if(width(s,sz)<=w)return s;while(s.length>1&&width(s+"..",sz)>w)s=s.slice(0,-1);return s+".."}
+  function L(x1,y1,x2,y2){cur.push("0.75 G 0.6 w "+x1+" "+y1+" m "+x2+" "+y2+" l S")}
+  var X={n:M,date:56,bill:126,shop:206,mode:600,amt:W-M};
+  function head(){
+    T(X.n,y,"#",9,1);T(X.date,y,"Date",9,1);T(X.bill,y,"Bill no",9,1);
+    T(X.shop,y,"Name",9,1);T(X.mode,y,"Paid by",9,1);T(X.amt,y,"Amount",9,1,1);
+    y-=5;L(M,y,W-M,y);y-=14;
+  }
+  var t=calc(S);
+  y=H-42;T(M,y,"Camp Account",20,1);y-=16;
+  T(M,y,"Generated "+new Date().toLocaleString("en-GB"),9,0);y-=24;
+  T(M,y,"Master amount - GPay: "+rs(S.gpay||0)+"   Cash: "+rs(S.cash||0)+"   Total amount: "+rs(t.master),11,1);y-=17;
+  T(M,y,"GPay balance: "+rs(t.balG),11,1);T(260,y,"Cash balance: "+rs(t.balC),11,1);T(520,y,"Balance amount: "+rs(t.bal),11,1);y-=17;
+  T(M,y,"Total amount paid: "+rs(t.spent)+" ("+t.n+" bills)",11,0);y-=26;
+  head();
+  S.bills.forEach(function(b,i){
+    if(y<60){pages.push(cur);cur=[];y=H-42;head()}
+    T(X.n,y,i+1,9,0);T(X.date,y,fmtDate(b.date),9,0);T(X.bill,y,clip(b.billNo,70,9),9,0);
+    T(X.shop,y,clip(b.shop,380,9),9,0);T(X.mode,y,b.mode==="cash"?"Cash":"GPay",9,0);
+    T(X.amt,y,rs(b.amount),9,0,1);y-=15;
+  });
+  if(!S.bills.length){T(M,y,"No bills.",10,0);y-=15}
+  if(y<130){pages.push(cur);cur=[];y=H-42}
+  y-=2;L(M,y,W-M,y);y-=16;
+  T(X.amt,y,"Total amount: "+rs(t.master),10,1,1);y-=14;
+  T(X.amt,y,"Total amount paid: "+rs(t.spent),10,0,1);y-=14;
+  T(X.amt,y,"GPay balance: "+rs(t.balG),10,1,1);y-=14;
+  T(X.amt,y,"Cash balance: "+rs(t.balC),10,1,1);y-=14;
+  T(X.amt,y,"Balance amount: "+rs(t.bal),10,1,1);
+  pages.push(cur);
+  pages.forEach(function(p,i){cur=p;T(W/2-20,20,"Page "+(i+1)+" of "+pages.length,8,0)});
+  var objs=[];
+  objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
+  objs[3]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objs[4]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  var n=5,kids=[];
+  pages.forEach(function(p){
+    var cs=p.join("\n"),cid=n++,pid=n++;
+    objs[cid]="<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream";
+    objs[pid]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+cid+" 0 R >>";
+    kids.push(pid+" 0 R");
+  });
+  objs[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+kids.length+" >>";
+  var out="%PDF-1.4\n",offs=[];
+  for(var i=1;i<n;i++){offs[i]=out.length;out+=i+" 0 obj\n"+objs[i]+"\nendobj\n"}
+  var xr=out.length;
+  out+="xref\n0 "+n+"\n0000000000 65535 f \n";
+  for(i=1;i<n;i++)out+=("0000000000"+offs[i]).slice(-10)+" 00000 n \n";
+  out+="trailer\n<< /Size "+n+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF";
+  var u=new Uint8Array(out.length);for(i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
+  return u;
+}
+
+/* ---------- XLSX (real .xlsx, built with a tiny zip writer, no library) ---------- */
+var CRC=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+  var enc=new TextEncoder(),parts=[],central=[],off=0;
+  function u16(v){return [v&255,(v>>>8)&255]}
+  function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]}
+  files.forEach(function(f){
+    var name=enc.encode(f.name),data=enc.encode(f.data),crc=crc32(data);
+    var lh=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(33),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    parts.push(new Uint8Array(lh),name,data);
+    var ch=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(33),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off));
+    central.push(new Uint8Array(ch),name);
+    off+=lh.length+name.length+data.length;
+  });
+  var cs=0;central.forEach(function(c){cs+=c.length});
+  var eo=[].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cs),u32(off),u16(0));
+  var all=parts.concat(central,[new Uint8Array(eo)]),total=0;
+  all.forEach(function(p){total+=p.length});
+  var out=new Uint8Array(total),pos=0;
+  all.forEach(function(p){out.set(p,pos);pos+=p.length});
+  return out;
+}
+function xlsxBytes(S){
+  var t=calc(S);
+  function X(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"")}
+  function col(i){return String.fromCharCode(65+i)}
+  var rows=[];
+  rows.push([{v:"Camp Account",b:1}]);
+  rows.push([]);
+  rows.push(["#","Date","Bill no","Name","Paid by","Amount (Rs)"].map(function(h){return {v:h,b:1}}));
+  S.bills.forEach(function(b,i){rows.push([i+1,fmtDate(b.date),b.billNo,b.shop,b.mode==="cash"?"Cash":"GPay",b.amount])});
+  rows.push([]);
+  [["Master - GPay",+S.gpay||0],["Master - Cash",+S.cash||0],["Total amount",t.master],["Spent - GPay",t.sg],["Spent - Cash",t.sc],["Total amount paid",t.spent],["GPay balance",t.balG],["Cash balance",t.balC],["Balance amount",t.bal]].forEach(function(r){
+    rows.push(["","","","",{v:r[0],b:1},r[1]]);
+  });
+  var sd=rows.map(function(r,ri){
+    var cells=r.map(function(c,ci){
+      var v=c,b=0;if(c&&typeof c==="object"){v=c.v;b=c.b}
+      if(v===""||v==null)return "";
+      var ref=col(ci)+(ri+1),s=b?' s="1"':"";
+      return typeof v==="number"?'<c r="'+ref+'"'+s+'><v>'+v+'</v></c>':'<c r="'+ref+'" t="inlineStr"'+s+'><is><t>'+X(v)+'</t></is></c>';
+    }).join("");
+    return '<row r="'+(ri+1)+'">'+cells+'</row>';
+  }).join("");
+  var widths=[5,12,12,32,22,14];
+  var cols=widths.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join("");
+  var NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  var H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  return zipStore([
+    {name:"[Content_Types].xml",data:H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {name:"_rels/.rels",data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {name:"xl/workbook.xml",data:H+'<workbook '+NS+' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Camp Account" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {name:"xl/_rels/workbook.xml.rels",data:H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {name:"xl/styles.xml",data:H+'<styleSheet '+NS+'><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'},
+    {name:"xl/worksheets/sheet1.xml",data:H+'<worksheet '+NS+'><cols>'+cols+'</cols><sheetData>'+sd+'</sheetData></worksheet>'}
+  ]);
+}
+/*END*/
+
+(function(){
+"use strict";
+var KEY="camp-account-v3",BAK=KEY+"-bak";
+var $=function(i){return document.getElementById(i)};
+var warned=false;
+
+function fix(b){
+  return {id:b.id||("b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),created:+b.created||Date.now(),
+    date:b.date||today(),billNo:b.billNo||"",shop:b.shop||b.item||"",
+    mode:b.mode==="cash"?"cash":"gpay",amount:+(b.amount!=null?b.amount:b.amt)||0};
+}
+function norm(d){
+  d=d||{};var both=d.gpay==null&&d.cash==null;
+  return {gpay:both?(+d.master||0):(+d.gpay||0),cash:both?0:(+d.cash||0),bills:(Array.isArray(d.bills)?d.bills:[]).map(fix)};
+}
+var S=norm(null);
+try{var r=localStorage.getItem(KEY)||localStorage.getItem(BAK);if(r)S=norm(JSON.parse(r))}catch(e){}
+
+function save(){
+  try{var j=JSON.stringify(S);localStorage.setItem(KEY,j);localStorage.setItem(BAK,j)}
+  catch(e){if(!warned){warned=true;alert("Browser storage unavailable. Use Download backup often.")}}
+}
+function changed(){save();render()}
+
+function render(){
+  var t=calc(S);
+  $("balG").textContent=inr(t.balG);$("balG").classList.toggle("neg",t.balG<0);$("spG").textContent="Spent "+inr(t.sg);
+  $("balC").textContent=inr(t.balC);$("balC").classList.toggle("neg",t.balC<0);$("spC").textContent="Spent "+inr(t.sc);
+    $("spent").textContent=inr(t.master);
+  $("bal").textContent=inr(t.bal);$("bal").classList.toggle("neg",t.bal<0);
+  $("paid").textContent=inr(t.spent);$("paidN").textContent=t.n+(t.n===1?" bill":" bills");
+  $("count").textContent="("+t.n+")";
+  $("empty").style.display=t.n?"none":"block";
+  var ul=$("list");ul.textContent="";
+  S.bills.slice().reverse().forEach(function(b){
+    var li=document.createElement("li");li.className="bill";
+    var row=document.createElement("div");row.className="brow";
+    function sp(cls,txt){var e=document.createElement("span");e.className=cls;e.textContent=txt;return e}
+    var dp=(b.date||"").split("-"),ds=dp.length===3?dp[2]+"/"+dp[1]+"/"+dp[0].slice(2):"";
+    row.appendChild(sp("bd",ds));
+    row.appendChild(sp("bno",b.billNo?"#"+b.billNo:""));
+    row.appendChild(sp("bnm",b.shop||"Bill"));
+    row.appendChild(sp("mode"+(b.mode==="cash"?" cash":""),b.mode==="cash"?"Cash":"GPay"));
+    row.appendChild(sp("amt",inr(b.amount)));
+    var acts=document.createElement("div");acts.className="bacts";
+    var ed=document.createElement("button");ed.type="button";ed.className="ed";ed.textContent="Edit";
+    ed.onclick=function(e){e.stopPropagation();startEdit(b)};
+    var del=document.createElement("button");del.type="button";del.className="del";del.textContent="Delete";
+    del.onclick=function(e){
+      e.stopPropagation();
+      if(!confirm("Delete this bill?"))return;
+      S.bills=S.bills.filter(function(z){return z.id!==b.id});if(editId===b.id)resetForm();changed();
+    };
+    acts.appendChild(ed);acts.appendChild(del);
+    li.onclick=function(){
+      var was=li.classList.contains("open");
+      Array.prototype.forEach.call(ul.children,function(c){c.classList.remove("open")});
+      if(!was)li.classList.add("open");
+    };
+    li.appendChild(row);li.appendChild(acts);ul.appendChild(li);
+  });
+}
+function today(){var d=new Date(),p=function(n){return ("0"+n).slice(-2)};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+
+$("mg").value=S.gpay||"";$("mc").value=S.cash||"";
+$("mg").addEventListener("input",function(){S.gpay=parseFloat(this.value)||0;changed()});
+$("mc").addEventListener("input",function(){S.cash=parseFloat(this.value)||0;changed()});
+var mode="gpay",editId=null;
+function setMode(m){
+  mode=m;
+  Array.prototype.forEach.call($("mode").children,function(c){c.classList.toggle("on",c.getAttribute("data-m")===m)});
+}
+$("mode").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  setMode(b.getAttribute("data-m"));
+});
+function resetForm(){
+  editId=null;$("bn").value="";$("shop").value="";$("amt").value="";$("date").value=today();
+  $("add").textContent="Add bill";$("ft").textContent="Add bill";$("cancel").style.display="none";$("msg").textContent="";
+}
+function startEdit(b){
+  editId=b.id;$("date").value=b.date;$("bn").value=b.billNo;$("shop").value=b.shop;$("amt").value=b.amount;setMode(b.mode);
+  $("add").textContent="Save changes";$("ft").textContent="Edit bill";$("cancel").style.display="block";$("msg").textContent="";
+  $("ft").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("cancel").onclick=resetForm;
+$("date").value=today();
+$("add").onclick=function(){
+  var amt=parseFloat($("amt").value),m=$("msg");
+  if(!(amt>0)){m.textContent="Enter an amount above 0.";return}
+  if(!$("date").value){m.textContent="Pick a date.";return}
+  m.textContent="";
+  var cur=editId&&S.bills.filter(function(z){return z.id===editId})[0];
+  if(cur){cur.date=$("date").value;cur.billNo=$("bn").value.trim();cur.shop=$("shop").value.trim();cur.mode=mode;cur.amount=amt;resetForm();changed();return}
+  S.bills.push(fix({date:$("date").value,billNo:$("bn").value.trim(),shop:$("shop").value.trim(),mode:mode,amount:amt}));
+  $("bn").value="";$("shop").value="";$("amt").value="";
+  changed();$("bn").focus();
+};
+function download(name,bytes,type){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type:type}));
+  a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+}
+$("pdf").onclick=function(){download("camp-account-"+today()+".pdf",pdfBytes(S),"application/pdf")};
+$("xls").onclick=function(){download("camp-account-"+today()+".xlsx",xlsxBytes(S),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")};
+
+/* backup / restore */
+$("bk").onclick=function(){download("camp-backup-"+today()+".json",JSON.stringify(S),"application/json")};
+$("rsb").onclick=function(){$("rs").click()};
+$("rs").onchange=function(e){
+  var f=e.target.files[0];if(!f)return;
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{
+      var d=JSON.parse(fr.result);if(!Array.isArray(d.bills))throw 0;
+      if(!confirm("Replace current data with this backup?"))return;
+      resetForm();S=norm(d);$("mg").value=S.gpay||"";$("mc").value=S.cash||"";changed();
+    }catch(x){alert("Invalid backup file")}
+  };
+  fr.readAsText(f);e.target.value="";
+};
+
+render();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>
